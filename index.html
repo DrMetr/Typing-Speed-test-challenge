@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Typing Speed Test</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind.config.js"></script>
+    <style>
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+
+      .radio {
+        display: inline-block;
+        margin-right: 10px;
+      }
+
+      .radio input[type="radio"] {
+        display: none;
+      }
+
+      .radio label {
+        display: inline-block;
+        cursor: pointer;
+        padding: 0px 15px;
+        line-height: 34px;
+        border: 1px solid #999;
+        border-radius: 6px;
+        user-select: none;
+        color: white;
+      }
+
+      .selected {
+        border-color: hsl(210, 100%, 65%) !important;
+        color: hsl(210, 100%, 65%) !important;
+      }
+    </style>
+  </head>
+  <body class="flex flex-col gap-3 bg-Neutral900 text-Neutral500 m-5">
+    <header class="flex flex-row justify-between">
+      <picture>
+        <source
+          srcset="/assets/images/logo-large.svg"
+          media="(min-width: 600px)"
+        />
+        <img src="/assets/images/logo-small.svg" alt="MDN" />
+      </picture>
+      <p class="highscore-p">
+        Personal best:<span class="highscore-num"></span>
+      </p>
+    </header>
+    <main>
+      <div class="settings">
+        <div class="flex flex-row justify-between">
+          <p>WPM:</p>
+          <span class="wpm-current"></span>
+          <p>Accuracy:</p>
+          <span class="acc-current"></span>
+          <p>Time:</p>
+          <span class="time-current"></span>
+        </div>
+        <br />
+
+        <div class="flex flex-row justify-around">
+          <!-- Select option difficulty for mobile -->
+          <select
+            id="mobile-select-difficulty"
+            class="block md:hidden p-2 border rounded bg-Neutral900 text-white hover:cursor-pointer"
+          >
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <!-- Select option mode for mobile -->
+          <select
+            id="mobile-select-mode"
+            class="block md:hidden p-2 border rounded bg-Neutral900 text-white hover:cursor-pointer"
+          >
+            <option value="timed" selected>Timed (60s)</option>
+            <option value="passage">Passage</option>
+          </select>
+        </div>
+
+        <div class="hidden md:flex">
+          <!-- Radio buttons difficulty for desktop -->
+          <div id="desktop-radio-difficulty" class="hidden md:flex gap-2">
+            <div class="radio">
+              <label class="radio-option" data-value="easy">
+                <input type="radio" name="difficulty" value="easy" />
+                Easy
+              </label>
+            </div>
+            <div class="radio">
+              <label class="radio-option selected" data-value="medium">
+                <input type="radio" name="difficulty" value="medium" checked />
+                Medium
+              </label>
+            </div>
+            <div class="radio">
+              <label class="radio-option" data-value="hard">
+                <input type="radio" name="difficulty" value="hard" />
+                Hard
+              </label>
+            </div>
+          </div>
+
+          <!-- Radio buttons mode for desktop -->
+          <div id="desktop-radio-mode" class="hidden md:flex gap-2">
+            <div class="radio">
+              <label class="radio-option selected" data-value="easy">
+                <input type="radio" name="mode" value="timed" checked />
+                Timed (60s)
+              </label>
+            </div>
+            <div class="radio">
+              <label class="radio-option" data-value="medium">
+                <input type="radio" name="mode" value="passage" />
+                Passage
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="border-Neutral500 mt-[1rem]" />
+
+      <!-- Passage -->
+      <section class="test-area p-[1rem] relative">
+        <dialog
+          id="startDialog"
+          class="bg-Neutral900 text-white flex flex-col bg-transparent backdrop-blur-sm top-[0%] w-[100%] h-[10lh] justify-center items-center z-[3] absolute"
+        >
+          <button
+            class="start-button bg-Blue600 p-[0.75rem] rounded hover:bg-Blue400 max-w-sm"
+            type="button"
+          >
+            Start Typing Test
+          </button>
+          <span class="start-span">Or click the text and start typing</span>
+        </dialog>
+
+        <div
+          class="test-text-container h-[10lh] absolute z-[1] top-[0%] font-medium pt-1"
+        >
+          but you can't even say my name has the memory gone are you feeling
+          numb but you can't even say my name has the memory gone are you
+          feeling numb
+        </div>
+        <textarea
+          class="bg-transparent w-[100%] h-[10lh] text-Green500 font-medium absolute border z-[2] left-[0%] top-[0%] pl-[13px] pt-1"
+        ></textarea>
+      </section>
+
+      <!-- Test Complete Start -->
+      <section class="hidden">
+        Test Complete! Solid run. Keep pushing to beat your high score. WPM:
+        <!-- WPM -->
+        Accuracy:
+        <!-- Accuracy -->
+        Characters:
+        <!-- Correct/Incorrect -->
+        <button>Go Again</button>
+      </section>
+
+      <!-- Test Complete End -->
+    </main>
+    <footer class="attribution hidden">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by
+      <a href="https://www.frontendmentor.io/profile/DrMetr">DrMetr</a>.
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
